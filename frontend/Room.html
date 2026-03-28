@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+    <link rel="stylesheet" href="style/room.css" />
+    <title>YousFlix</title>
+  </head>
+  <body>
+    <aside>
+      <a href="Home.html"
+        ><img
+          class="icone"
+          src="assets/home_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Home"
+      /></a>
+      <a href="Movie.html"
+        ><img
+          class="icone"
+          src="assets/movie_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Movies"
+      /></a>
+      <a href="Room.html"
+        ><img
+          class="icone"
+          src="assets/chair_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Rooms"
+        />
+      </a>
+      <a href="Screening.html"
+        ><img
+          class="icone"
+          src="assets/calendar_clock_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Planning"
+      /></a>
+
+      <a href="index.html">
+        <img
+          class="icone"
+          src="assets/logout_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Log Out"
+        />
+      </a>
+    </aside>
+
+    <header>
+      <h1>YousFlix - Salles</h1>
+      <button id="open-modal-btn" class="btn-main-add">
+        Ajouter une salle +
+      </button>
+    </header>
+
+    <main>
+      <div id="room-modal" class="modal-overlay" style="display: none">
+        <section class="modal-content">
+          <span id="close-modal-btn" class="close-btn">&times;</span>
+          <h2>Gestion de la salle</h2>
+          <form id="room-form">
+            <label for="room-name">Nom / Numéro de la salle :</label>
+            <input
+              type="text"
+              id="room-name"
+              placeholder="Ex: Salle 1 ou IMAX Alpha"
+              required
+            />
+
+            <label for="room-capacity">Capacité (sièges) :</label>
+            <input
+              type="number"
+              id="room-capacity"
+              placeholder="Nombre de places"
+              required
+            />
+
+            <label for="room-type">Type de salle :</label>
+            <select id="room-type" required>
+              <option value="Standard">Standard</option>
+              <option value="3D">3D</option>
+              <option value="IMAX">IMAX</option>
+              <option value="4DX">4DX</option>
+            </select>
+
+            <div class="placement-btn">
+              <button class="btn-ajout" type="submit">Enregistrer</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div id="room-container" class="netflix-grid"></div>
+    </main>
+
+    <script src="features/room.js"></script>
+  </body>
+</html>

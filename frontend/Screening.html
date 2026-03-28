@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style/screening.css" />
+    <title>YousFlix</title>
+  </head>
+  <body>
+    <aside>
+      <a href="Home.html"
+        ><img
+          class="icone"
+          src="assets/home_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Home"
+      /></a>
+      <a href="Movie.html"
+        ><img
+          class="icone"
+          src="assets/movie_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Movies"
+      /></a>
+      <a href="Room.html"
+        ><img
+          class="icone"
+          src="assets/chair_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Rooms"
+      /></a>
+      <a href="Screening.html"
+        ><img
+          class="icone"
+          src="assets/calendar_clock_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Planning"
+      /></a>
+
+      <a href="index.html">
+        <img
+          class="icone"
+          src="assets/logout_24dp_EA3323_FILL0_wght400_GRAD0_opsz24.svg"
+          alt="Log Out"
+        />
+      </a>
+    </aside>
+
+    <header>
+      <h1>YousFlix - Séances</h1>
+      <button id="open-modal-btn" class="btn-main-add">
+        Ajouter une séance +
+      </button>
+    </header>
+
+    <main>
+      <div id="screening-modal" class="modal-overlay" style="display: none">
+        <section class="modal-content">
+          <span id="close-modal-btn" class="close-btn">&times;</span>
+          <h2>Gestion des séances</h2>
+          <form id="screening-form">
+            <form id="screening-form">
+              <label for="movie-select">Film à diffuser :</label>
+              <select id="movie-select" required>
+                <option value="">-- Sélectionner un film --</option>
+              </select>
+
+              <label for="room-select">Salle de projection :</label>
+              <select id="room-select" required>
+                <option value="">-- Sélectionner une salle --</option>
+              </select>
+
+              <label for="screening-start">Date et Heure de début :</label>
+              <input type="datetime-local" id="screening-start" required />
+
+              <div class="placement-btn">
+                <button class="btn-ajout" type="submit">
+                  Confirmer la séance
+                </button>
+              </div>
+            </form>
+          </form>
+        </section>
+      </div>
+
+      <div id="screening-container" class="netflix-grid">
+        <div class="boarding-header">
+          <span>Heure</span>
+          <span>Film</span>
+          <span>Salle</span>
+          <span>Type</span>
+          <span>Actions</span>
+        </div>
+
+        <div id="screening-container" class="boarding-list"></div>
+      </div>
+    </main>
+
+    <script src="features/screening.js"></script>
+  </body>
+</html>

@@ -1,0 +1,293 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #141414;
+  color: white;
+  font-family: "Courier New", Courier, monospace;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- Header et aside --- */
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(100% - 6rem);
+  left: 6rem;
+  top: 0;
+  position: fixed;
+  z-index: 100;
+  background-color: #000;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #333;
+}
+
+aside {
+  background-color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 6rem;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-right: 1px solid #333;
+  z-index: 101;
+}
+
+.icone {
+  width: 32px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icone:hover {
+  transform: scale(1.2);
+}
+
+h1 {
+  width: 100%;
+  height: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e50914;
+  font-size: 2.5rem;
+  font-family: Arial, sans-serif;
+}
+
+/* --- Main --- */
+
+main {
+  width: calc(100% - 7rem);
+  margin-left: 7rem;
+  margin-top: 10rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#screening-container.netflix-grid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1100px;
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.boarding-header {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1.5fr 1fr 2fr;
+  background: #1a1a1a;
+  padding: 15px 20px;
+  border-bottom: 2px solid #e50914;
+  font-weight: bold;
+  color: #e50914;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.boarding-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.screening-row {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1.5fr 1fr 2fr;
+  padding: 20px;
+  border-bottom: 1px solid #222;
+  align-items: center;
+  transition: background 0.3s;
+}
+
+.screening-row:hover {
+  background: #1f1f1f;
+}
+
+.screening-time {
+  color: #f1f1f1;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.screening-movie {
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+}
+
+.screening-room {
+  color: #b3b3b3;
+}
+
+.type-badge {
+  background: #333;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  text-align: center;
+  width: fit-content;
+}
+
+/* --- modale et form --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: #141414;
+  padding: 40px;
+  border-radius: 8px;
+  width: 500px;
+  border: 1px solid #e50914;
+}
+
+h2 {
+  color: #e50914;
+  text-align: center;
+  padding: 0 20px 20px 20px;
+}
+
+.placement-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 20px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 35px;
+  color: #fff;
+  cursor: pointer;
+}
+
+#screening-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#screening-form input,
+#screening-form select {
+  background: #222;
+  border: 1px solid #444;
+  color: white;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+.btn-main-add {
+  background: #e50914;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.btn-ajout,
+.btn-delete {
+  background: #e50914;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .boarding-header {
+    display: none;
+  }
+
+  aside {
+    width: 100%;
+    height: 4rem;
+    flex-direction: row;
+    bottom: 0;
+    top: auto;
+    border-top: 1px solid #333;
+  }
+
+  main {
+    margin: 10rem 0 3rem 0;
+  }
+
+  main,
+  header {
+    width: 100%;
+    left: 0;
+    margin-left: 0;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .screening-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 25px 20px;
+    position: relative;
+  }
+
+  .screening-time {
+    font-size: 1.4rem;
+    color: #e50914;
+    border-left: 3px solid #e50914;
+    padding-left: 12px;
+    line-height: 1.1;
+  }
+
+  .screening-movie {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    width: 80%;
+  }
+
+  .screening-room {
+    font-size: 0.95rem;
+    color: #b3b3b3;
+  }
+
+  .screening-row .card-actions {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+
+  .btn-delete {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+}
